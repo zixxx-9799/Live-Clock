@@ -1,6 +1,6 @@
 'use strict';
 const activities=[
- ['decode','file','Spec decoder','Tap the fields in seven example descriptions.'],
+ ['decode','file','Spec decoder','Tap the fields in eight example descriptions.'],
  ['wall','ruler','Pipe wall viewer','Compare outside diameter, wall and bore.'],
  ['matrix','stack','Material comparison','Match a pipe, fitting, flange and valve body.'],
  ['bid','list','Supplier challenge','Spot differences in a sample offer.'],

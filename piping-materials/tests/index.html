@@ -21,7 +21,10 @@ const one=selector=>frame.contentDocument.querySelector(selector);
 const all=selector=>[...frame.contentDocument.querySelectorAll(selector)];
 const go=url=>new Promise((resolve,reject)=>{
  const timer=setTimeout(()=>reject(new Error('Frame load timed out')),15000);
- frame.onload=()=>{clearTimeout(timer);resolve()};frame.src=url
+ const target=new URL(url,location.href);
+ // Hash-only navigation keeps the original document and cannot fire a load event.
+ if(frame.contentWindow.location.search===target.search)target.searchParams.set('reloadFrame','1');
+ frame.onload=()=>{clearTimeout(timer);resolve()};frame.src=target.href
 });
 const openAt=width=>{frame.style.width=width+'px';return go('../?check=preview&width='+width+'#learn')};
 document.getElementById('wide').onclick=()=>openAt(1180);
@@ -38,8 +41,13 @@ async function run(){
  await go(root+'#learn');
  const win=frame.contentWindow;
  const path=async hash=>{
-  win.location.hash=hash;
-  await pause();
+  if(win.location.hash!==('#'+hash)){
+   await new Promise((resolve,reject)=>{
+    const t=setTimeout(()=>reject(Error('Navigation timed out at '+hash)),10000);
+    win.addEventListener('hashchange',()=>{clearTimeout(t);resolve()},{once:true});
+    win.location.replace('#'+hash)
+   });
+  }
   check(!!one('main').textContent.trim(),'empty page');
  };
  const click=sel=>{check(!!one(sel),sel);one(sel).click()};
@@ -55,6 +63,7 @@ async function run(){
  const widths=[320,390,768,1180];
  const pages=['learn','practice','reference','reference/glossary','sources','saved','practice/decode','practice/matrix','practice/bid','practice/wall','practice/trace','practice/quiz',...Array.from({length:18},(_,i)=>'lesson/'+(i+1))];
  for(const width of widths){
+  step('Checking 30 pages at '+width+' pixels');
   frame.style.width=width+'px';await pause();
   for(const page of pages){
    await path(page);
@@ -87,7 +96,8 @@ async function run(){
  await path('practice/matrix');one('#matSelect').value='2';one('#matSelect').dispatchEvent(new win.Event('change',{bubbles:true}));
  check(one('#matrix').textContent.includes('F316L'),'stainless comparison');
  await path('practice/decode');
- for(let i=0;i<7;i++){
+ check(all('#decSelect option').length===8,'number of descriptions');
+ for(let i=0;i<8;i++){
   one('#decSelect').value=''+i;one('#decSelect').dispatchEvent(new win.Event('change',{bubbles:true}));
   click('.tokens [data-token="1"]');check(one('.tokenCopy').textContent.includes('Field 2'),'description '+i)
  }
@@ -105,7 +115,7 @@ async function run(){
 }
 document.getElementById('start').onclick=async()=>{
  count=0;document.querySelectorAll('button').forEach(b=>b.disabled=true);
- try{await run()}catch(error){log.textContent='Check failed · '+stage+' · '+error.message}
+ try{await run()}catch(error){log.textContent='Check failed · '+error.message}
  finally{document.querySelectorAll('button').forEach(b=>b.disabled=false)}
 };
 </script>

@@ -1,5 +1,6 @@
 /* Each entry has a source key, a designation, a group, plain language scope and a use case. */
 const links = {
+  "naming": "https://store.astm.org/media/wysiwyg/New_Member_Orientation_2024.pdf#page=19",
   "codes": "https://www.asme.org/codes-standards/find-codes-standards/process-piping",
   "b1": "https://www.asme.org/codes-standards/find-codes-standards/b31-1-power-piping/2024",
   "b4": "https://www.asme.org/codes-standards/find-codes-standards/b31-4-pipeline-transportation-systems-liquids-slurries",
@@ -121,6 +122,7 @@ const guide = [
 ['s8','IS 4984','Indian standards','Polyethylene water pipe','An Indian product standard for polyethylene pipes for water supply. Verify the PE grade, diameter, pressure class and the required certification.']
 ];
 const reading = {
+ naming:'ASTM International · How to read a designation, page 19',
  mat:'Sunbelt Supply · Examples of grades by product form',
  dim:'Steel Gems · Sample pipe dimensions, page 16',
  sdr:'Plastics Pipe Institute · Understanding SDR',

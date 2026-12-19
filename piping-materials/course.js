@@ -10,7 +10,7 @@ const chapters = [
 ];
 const lessons=[
 {
- title:'What makes up a pipe line?',
+ title:'What makes up a piping system?',
  intro:'Imagine moving water from a tank to a pump. You need a path for the water, a way to turn corners and a way to remove the pump for repair.',
  ideas:[
  ['Follow the water','The **pipe** carries water. An **elbow** turns a corner. A **tee** gives the water a second path, and a **reducer** connects two different sizes. These shaped pieces are called fittings.'],
@@ -35,9 +35,10 @@ const lessons=[
  ['What is still missing?','**SMLS** means seamless. **NPS 4** is a size name. **SCH 40** identifies a wall series for that size. None of these alone gives the safe operating pressure.']
  ],
  tool:'decode0',
+ table:[['ASTM A106/A106M-26 Grade B','Read the full designation'],['A','The ASTM group for iron-based metals and products. B at the start of B88 identifies a different group.'],['106','An assigned document number. It does not encode strength or pressure.'],['A106 / A106M','The combined document has inch-pound and metric (SI) requirements. Use one system consistently.'],['-26','The 2026 edition in this example. The project may call for an earlier edition.'],['Grade B','A grade within A106. Here B is a grade, while B at the start of B88 is a document category.']],
  example:'Say it in one sentence. “I have seamless carbon steel pipe to ASTM A106 Grade B, size NPS 4, Schedule 40.” A real order also specifies details such as the edition, ends, length, tests and documentation.',
  remember:'ASTM A106 Grade B and ASTM A53 Grade B share a letter. Each has its own requirements. Always read the number before the grade.',
- refs:'a106 a53 b10m',
+ refs:'naming a106 a53 B88 b10m',
  quiz:[
  ['In ASTM A106 Grade B, which part identifies the product specification?','A106','Grade B','Schedule 40','A106 identifies the product requirements. B identifies the grade under those requirements.'],
  ['Does this marking tell you a safe pressure for the installed line?','No, the design and other parts also matter','Yes, it is 40 bar','Yes, it is 106 bar','The schedule is a wall series, and 106 is a document number. A pressure check needs design conditions, material properties and component ratings.']

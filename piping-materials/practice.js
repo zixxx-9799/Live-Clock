@@ -58,6 +58,15 @@ const descriptions=[
  ['ASTM A194','Nut specification','The specification used for the nuts in this example.'],
  ['2H','Nut grade','A possible nut grade paired with B7 in some services. Use the approved joint specification.']
  ]]
+, 
+ ['Full ASTM designation',1,'naming a106 B88',[
+ ['ASTM','Publisher','ASTM International assigns the document identifier.'],
+ ['A','Category','A groups iron-based metals and products, including steel. A document starting with B, such as B88 for copper water tube, belongs to the nonferrous group.'],
+ ['106','Identifier','This assigned number identifies the document within the A group. It tells you nothing about pressure, diameter or temperature.'],
+ ['/A106M','Unit systems','The M identifies SI units. This combined specification has separate inch-pound and SI requirements. Keep to the unit system required by the order.'],
+ ['-26','Edition year','The year of adoption or revision is 2026 in this example. A separate year in parentheses on an ASTM document indicates reapproval. Check which edition the project requires.'],
+ ['Grade B','Grade','The grade letter belongs to this pipe specification. Its position is different from the leading letter of a document such as B88.']
+ ]]
 ];
 const families=[
  ['Carbon steel','A106 Gr B','A234 WPB','A105','A216 WCB','Look for rust, wall loss and the actual corrosion-control plan.'],

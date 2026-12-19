@@ -184,7 +184,7 @@ function sources(){
  <h2>Where the examples come from</h2><p>The <a href="#reference">reference library</a> links each document to a publisher’s description, catalogue or supporting guidance. Some pages show a specific or older edition, and complete texts may require a licence. For a real job use the authorised full text. For example, compare the ASME and ASTM editions before treating SA-106 and A106 as interchangeable.</p>
  <p>The illustrations are simplified. Colour, apparent wall thickness and the spacing between displayed parts have no identification or design value. The class CS01, tags, heat numbers, take-off, bid and pressure limits in the exercises are fictitious.</p>
  <h2>Further reading</h2>${sourceList(Object.keys(reading).join(' '))}
- <h2>Your progress</h2><p>The course stores bookmarks, completed checks and your quiz score locally. Clearing site data removes them. External source links open in a new tab.</p><p class="muted">Course 1.0 · 19 December 2026 · <a href="./assets/OFL.txt">Inter font licence</a></p></div>`
+ <h2>Your progress</h2><p>The course stores bookmarks, completed checks and your quiz score locally. Clearing site data removes them. External source links open in a new tab.</p><p class="muted">Course 1.1 · 19 December 2026 · <a href="./assets/OFL.txt">Inter font licence</a></p></div>`
 }
 function modal(title,content,cls=''){
  popup.className=cls;
