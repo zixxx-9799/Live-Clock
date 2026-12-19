@@ -22,8 +22,8 @@ const all=selector=>[...frame.contentDocument.querySelectorAll(selector)];
 const go=url=>new Promise((resolve,reject)=>{
  const timer=setTimeout(()=>reject(new Error('Frame load timed out')),15000);
  const target=new URL(url,location.href);
- // Hash-only navigation keeps the original document and cannot fire a load event.
- if(frame.contentWindow.location.search===target.search)target.searchParams.set('reloadFrame','1');
+ // Each full-frame check should load the current release, even after a new Pages deployment.
+ target.searchParams.set('previewTime',String(Date.now()));
  frame.onload=()=>{clearTimeout(timer);resolve()};frame.src=target.href
 });
 const openAt=width=>{frame.style.width=width+'px';return go('../?check=preview&width='+width+'#learn')};
