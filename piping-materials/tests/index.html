@@ -45,7 +45,7 @@ async function run(){
    await new Promise((resolve,reject)=>{
     const t=setTimeout(()=>reject(Error('Navigation timed out at '+hash)),10000);
     win.addEventListener('hashchange',()=>{clearTimeout(t);resolve()},{once:true});
-    win.location.replace('#'+hash)
+    win.location.hash=hash
    });
   }
   check(!!one('main').textContent.trim(),'empty page');

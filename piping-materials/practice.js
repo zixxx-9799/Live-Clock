@@ -57,8 +57,7 @@ const descriptions=[
  ['NUT','Component','A mating threaded part. Its dimensions, material and finish must suit the stud.'],
  ['ASTM A194','Nut specification','The specification used for the nuts in this example.'],
  ['2H','Nut grade','A possible nut grade paired with B7 in some services. Use the approved joint specification.']
- ]]
-, 
+ ]],
  ['Full ASTM designation',1,'naming a106 B88',[
  ['ASTM','Publisher','ASTM International assigns the document identifier.'],
  ['A','Category','A groups iron-based metals and products, including steel. A document starting with B, such as B88 for copper water tube, belongs to the nonferrous group.'],

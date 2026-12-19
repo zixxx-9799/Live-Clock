@@ -20,7 +20,7 @@ The source of the published course is this folder on the main branch. Keep futur
 | style.css | Layout and responsive styles |
 | assets | Original teaching diagrams, icon, Inter subsets and the font licence |
 
-Review changed statements against the listed publisher sources. Update the displayed review date and any related exercises together. Keep lesson and reference indices stable when possible, since bookmarks and progress use these indices. Update the test counts and chapter totals if adding material. The current release has 6 chapters, 18 lessons, 53 reference entries, 35 terms and 12 final questions.
+Review changed statements against the listed publisher sources. Update the displayed review date and any related exercises together. Bump the version query on the styles and scripts in index.html with each release so returning learners fetch the new files together. Keep lesson and reference indices stable when possible, since bookmarks and progress use these indices. Update the test counts and chapter totals if adding material. The current release has 6 chapters, 18 lessons, 53 reference entries, 35 terms and 12 final questions.
 
 For local testing, serve the repository root with `python3 -m http.server 8000` and open [the course](http://localhost:8000/piping-materials/) or [the checks](http://localhost:8000/piping-materials/tests/). Select **Run checks**. The checks use an isolated storage key and exercise layout, lessons, search, practical examples and progress in a same-origin frame.
 
