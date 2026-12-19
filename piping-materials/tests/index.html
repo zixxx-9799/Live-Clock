@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PipeWise · Course checks</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;background:#f2f6f8;color:#132c42;margin:12px}
+h1{font-size:20px;margin:0}button,a{display:inline-block;font:inherit;border:0;border-radius:6px;background:#0b6f62;color:white;text-decoration:none;padding:6px 11px;cursor:pointer}
+a{background:#12374a}p{margin:9px 0}iframe{border:0;width:390px;height:880px;display:block;box-shadow:0 0 0 1px #dce2e6}
+output{font-weight:700}#summary{max-width:760px}
+</style>
+<h1>PipeWise course checks</h1>
+<p id="summary">Run these checks after updating the course. Test results use separate storage from learner progress.</p>
+<p><button id="start">Run checks</button> <button id="narrow">Phone preview</button> <button id="wide">Desktop preview</button> <a href="../">Open course</a></p>
+<p><output id="log" aria-live="polite">Ready</output></p>
+<iframe id="frame" title="Course preview" src="../?check=preview"></iframe>
+<script>
+const frame=document.getElementById('frame'),log=document.getElementById('log');
+const one=selector=>frame.contentDocument.querySelector(selector);
+const all=selector=>[...frame.contentDocument.querySelectorAll(selector)];
+const go=url=>new Promise((resolve,reject)=>{
+ const timer=setTimeout(()=>reject(new Error('Frame load timed out')),15000);
+ frame.onload=()=>{clearTimeout(timer);resolve()};frame.src=url
+});
+const openAt=width=>{frame.style.width=width+'px';return go('../?check=preview&width='+width+'#learn')};
+document.getElementById('wide').onclick=()=>openAt(1180);
+document.getElementById('narrow').onclick=()=>openAt(390);
+const pause=()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+let count=0, stage;
+function check(x,why){if(!x)throw Error(stage+' · '+why);count++}
+function step(name){stage=name;log.textContent=name}
+const root='../?check=preview';
+async function run(){
+ step('Loading course');
+ const key='pipewise-materials-v1-test';
+ localStorage.removeItem(key);
+ await go(root+'#learn');
+ const win=frame.contentWindow;
+ const path=async hash=>{
+  win.location.hash=hash;
+  await pause();
+  check(!!one('main').textContent.trim(),'empty page');
+ };
+ const click=sel=>{check(!!one(sel),sel);one(sel).click()};
+ check(all('.courseCard').length===6,'six chapters');
+ check(all('img').every(img=>img.naturalWidth>0),'all diagrams loaded');
+ for(const part of ['pipe','gasket','flange']){
+  click('.'+part);check(one('dialog').open,part);click('[data-close]')
+ }
+ click('[data-save="c0"]');click('[data-search]');
+ one('#query').value='A106';one('#query').dispatchEvent(new win.Event('input',{bubbles:true}));
+ check(one('#hits').textContent.includes('A106'),'global search');click('[data-close]');
+ step('Checking all lessons and desktop and phone layouts');
+ const widths=[320,390,768,1180];
+ const pages=['learn','practice','reference','reference/glossary','sources','saved','practice/decode','practice/matrix','practice/bid','practice/wall','practice/trace','practice/quiz',...Array.from({length:18},(_,i)=>'lesson/'+(i+1))];
+ for(const width of widths){
+  frame.style.width=width+'px';await pause();
+  for(const page of pages){
+   await path(page);
+   const doc=frame.contentDocument.documentElement;
+   check(doc.scrollWidth<=doc.clientWidth+1,width+'px overflow at '+page);
+   if(page.startsWith('lesson/')){
+    check(all('.question').length===2,'two checks on '+page);
+    if(width===390){
+     for(const j of [0,1]){
+      click('[data-q="'+j+'"] [data-option="1"]');
+      check(!!one('[data-q="'+j+'"] .feedback.bad'),'incorrect feedback');
+      click('[data-q="'+j+'"] [data-option="0"]');
+     }
+     check(!!one('.passed'),'completion of '+page)
+    }
+   }
+  }
+ }
+ step('Checking saved progress after reload');
+ await go(root+'&reload=1#learn');
+ check(one('.progress b').textContent==='18','completion count');
+ check(one('[data-save="c0"]').getAttribute('aria-pressed')==='true','saved item');
+ step('Checking search, exercises and quiz');
+ await path('reference');check(all('.record').length===53,'reference count');
+ one('#refSearch').value='A106';one('#refSearch').dispatchEvent(new win.Event('input',{bubbles:true}));
+ check(one('#records').textContent.includes('A106'),'standard lookup');
+ await path('reference/glossary');check(all('.record').length===35,'glossary count');
+ await path('practice/wall');click('[data-size="2"]');check(one('#cross').textContent.includes('52.48'),'NPS 2 bore');
+ await path('practice/trace');click('[data-trace="1"]');check(!!one('#traceResult.good'),'trace');
+ await path('practice/matrix');one('#matSelect').value='2';one('#matSelect').dispatchEvent(new win.Event('change',{bubbles:true}));
+ check(one('#matrix').textContent.includes('F316L'),'stainless comparison');
+ await path('practice/decode');
+ for(let i=0;i<7;i++){
+  one('#decSelect').value=''+i;one('#decSelect').dispatchEvent(new win.Event('change',{bubbles:true}));
+  click('.tokens [data-token="1"]');check(one('.tokenCopy').textContent.includes('Field 2'),'description '+i)
+ }
+ await path('practice/bid');for(const v of [0,2,4,6])click('.bids input[value="'+v+'"]');click('[data-bid]');
+ check(one('#bidResult').textContent.includes('all four'),'bid result');
+ await path('practice/quiz');
+ for(let i=0;i<12;i++){click('#exam [data-option="'+(i===0?1:0)+'"]');click('[data-next]')}
+ check(one('#exam').textContent.includes('11 out of 12'),'quiz score');click('[data-missed]');click('#exam [data-option="0"]');click('[data-next]');
+ check(one('#exam').textContent.includes('1 out of 1'),'missed-question retry');
+ step('Checking restricted storage');
+ await go('../?check=blocked#learn');check(one('.bottomNote').textContent.includes('session'),'restricted storage');
+ await path('lesson/1');click('[data-q="0"] [data-option="0"]');check(!!one('.feedback.good'),'offline answer');
+ localStorage.removeItem(key);
+ await openAt(390);step('Passed '+count+' checks across '+widths.length+' widths and '+pages.length+' pages.');
+}
+document.getElementById('start').onclick=async()=>{
+ count=0;document.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{await run()}catch(error){log.textContent='Check failed · '+stage+' · '+error.message}
+ finally{document.querySelectorAll('button').forEach(b=>b.disabled=false)}
+};
+</script>
+</html>
